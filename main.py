@@ -20,18 +20,10 @@
 # #
 #
 from os import strerror
+#import task
 
-def ADD_new_task():
-    print("ADD_new_task")
+from mypackage import todolist
 
-def MARK_Complete():
-    print("MARK_complete")
-
-def DELETE_task():
-     print("DELETE_task")
-
-def LIST_task():
-    print("LIST_task")
 
 def CHECK_if_file_exist():
     try:
@@ -79,17 +71,17 @@ def USR_menu():
             # Run function associated with the end user's choice
             #
                 if MENU_selection.upper() == "A":
-                    ADD_new_task()
+                    add_task(task_list, title, due_date=None)
                     break   # 
                 elif MENU_selection.upper() == "C":
-                    MARK_Complete()
+                    complete_task(task_list, index)
                     break
                 elif  MENU_selection.upper() == "D":
-                    DELETE_task()
+                    delete_task(task_list, index)
                     break   # 
 
                 elif  MENU_selection.upper() == "L":
-                    LIST_task()
+                    list_tasks(task_list)
                     break
 
                 elif  MENU_selection.upper() == "Q":
