@@ -20,23 +20,20 @@
 # #
 #
 from os import strerror
+from datetime import date
 #import task
 
 from mypackage import todolist
+from mypackage import task
+from mypackage import task_file
 
 
-def CHECK_if_file_exist():
-    try:
-        TASK_file = open('task.txt', "rt")
-        char = TASK_file.read(1)
-        if char != '':
-            return True
-        TASK_file.close()
-        print("\n\nFile exist: ", TASK_file)
-    except IOError as e:
-        print("\n    CHECK FILE: I/O error occurred: ", strerror(e.errno))
-        return False
-
+if task_file.CHECK_if_file_exist():
+    print("TASK_file Exist")
+    task_file.LOAD_task_file()
+else:
+    print("TASK_file DOESNOT Exist")
+    task_list = []  # create a blank list that will hold the task
 
 
 def USR_menu():
@@ -44,6 +41,8 @@ def USR_menu():
     CONT_display_Menu = True
     VALID_Selection = False     # Assume End_user will enter an incorrect selection
 #
+    task_list = []  # create a blank list that will hold the task
+
     while CONT_display_Menu:
 
         print(
@@ -55,6 +54,7 @@ def USR_menu():
         | (C) Mark a task as completed.
         | (D) Delete a task.      
         | (L) List all tasks.
+        | (S) Save task to file
         | (Q) Quit.
         |
         |     Enter your choice :
@@ -71,18 +71,32 @@ def USR_menu():
             # Run function associated with the end user's choice
             #
                 if MENU_selection.upper() == "A":
-                    add_task(task_list, title, due_date=None)
+                    title = input("Please enter a task title: ")
+                    due_date = input("please enter due date: ")
+
+                    todolist.add_task(task_list, title, due_date)
                     break   # 
+#                
                 elif MENU_selection.upper() == "C":
-                    complete_task(task_list, index)
+                    index = int(input("Enter index of task to mark as complete: "))
+                    todolist.complete_task(task_list, index)
                     break
+#
                 elif  MENU_selection.upper() == "D":
-                    delete_task(task_list, index)
+                    index = int(input("Enter index of task to be deleted: "))
+                    todolist.delete_task(task_list, index)
                     break   # 
 
                 elif  MENU_selection.upper() == "L":
-                    list_tasks(task_list)
+                    todolist.list_tasks(task_list)
                     break
+
+                elif  MENU_selection.upper() == "S":
+                    print("Saving task to file: task.txt ")
+                    print()
+                    task_file.SAVE_task(task_list)
+                    CONT_display_Menu = False
+                    return False
 
                 elif  MENU_selection.upper() == "Q":
                     print("Thank you for using the Personal To-Do List Manager ")
@@ -104,13 +118,7 @@ def USR_menu():
 #
 DISPLAY_Menu = True
 
-# check if task file exist
-if CHECK_if_file_exist() != True:
-    print("\n    Main Body: I/O error occurred: ")
 
-
-#
-  
 #
 # Display menu Personal To-Do List Manager 
 #

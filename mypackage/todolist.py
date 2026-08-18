@@ -1,0 +1,82 @@
+#
+#
+# Task 2: Implement To-Do Manager Functions
+# -----------------------------------------
+# Create a new module (e.g., todolist.py) that includes functions to manage tasks:
+#
+#   add_task(task_list, title, due_date=None): Creates a new Task and adds it to the list. 
+#       If due_date is provided as a string, parse it into a datetime.date (assume format “YYYY-MM-DD”). 
+#       Use exception handling to catch parsing errors and inform the user.
+#   complete_task(task_list, index): Marks the task at the given index as completed. If the 
+#       index is invalid, handle the error gracefully.
+#   delete_task(task_list, index): Removes the task at the given index. Include error 
+#       handling for invalid indices.
+#   list_tasks(task_list): Returns or prints a formatted list of tasks showing index, 
+#       status, title, and due date. Indicate if a task is overdue by comparing the due date 
+#       with today’s date.
+# -----------------------------------------
+#
+
+#   add_task(task_list, title, due_date=None): 
+#   ------------------------------------------
+#   Creates a new Task and adds it to the list. 
+#       If due_date is provided as a string, parse it into a datetime.date (assume format “YYYY-MM-DD”). 
+#       Use exception handling to catch parsing errors and inform the user.
+
+from datetime import datetime
+from .task import Task
+
+def add_task(task_list, title, due_date=None):
+    print("FUNCTION: add_task -->", task_list, title, due_date)
+
+    #CONVERT_date = datetime.strptime(due_date, "%Y-%m-%d")
+    CONVERT_date = due_date
+
+
+    # Need to dd exception handling to catch parsing errors and inform the user.
+
+    NEW_task = Task(title, CONVERT_date) 
+   # task_list.append ("False ," + title +  "," + CONVERT_date)  # Assume that task are not complete
+    task_list.append (NEW_task)
+    print(task_list)
+
+
+#   complete_task(task_list, index): 
+#   ------------------------------
+#   Marks the task at the given index as completed. If the index is invalid, handle the error gracefully.
+#
+def complete_task(task_list, index):
+    print("FUNCTION: Mark complete_task --> ", index, task_list[index])
+    task_list[index].completed = True
+    print("  After compted set: ", task_list[index])
+    
+
+
+
+#   delete_task(task_list, index): 
+#   ------------------------------
+#   Removes the task at the given index. Include error handling for invalid indices.
+#
+def  delete_task(task_list, index):
+    print("   FUNCTION: delete_task --> ", index, task_list[index])
+    del task_list[index]
+    print("   FUNCTION: After delete_task --> ", task_list)
+    list_tasks(task_list)
+
+    return task_list
+
+
+#   list_tasks(task_list): 
+#   -----------------------
+#   Returns or prints a formatted list of tasks showing index, status, title, and due date. 
+#       -   Indicate if a task  is overdue by comparing the due date with today’s date.
+#
+def list_tasks(task_list):
+    print("FUNCTION:list_tasks -->" , task_list)
+
+    #for index, x_task in task_list:
+    for index, x_task in enumerate(task_list):
+        print (index, x_task)
+    pass
+
+
