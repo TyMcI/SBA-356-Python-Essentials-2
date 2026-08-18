@@ -6,12 +6,14 @@
 # Use try/except blocks to handle potential file I/O errors, providing user-friendly error messages.
 
 from os import strerror
-from .task import Task
+#from mypackage import Task
 
 
 def CHECK_if_file_exist():
+    print("\nModule:task_file.py  Function:CHECK_if_file_exist()")
+
     try:
-        TASK_file = open('task.txt', "rt") # open file
+        TASK_file = open('task.csv', "rt") # open file
         char = TASK_file.read(1)
         if char != '':          # check if file is NOT empty
             return True
@@ -23,13 +25,21 @@ def CHECK_if_file_exist():
 
 
 def SAVE_task(task_list):
-    print("Module:task_file.py  Function:SAVE_task()")
+    print("\nModule:task_file.py  Function:SAVE_task()")
+
+    idx = 0
+
     try:
-        file = open('task.txt', 'wt')  # Open file in write mode
-        
+        file = open('task.csv', 'wt')  # Open file in write mode
+
             #for index, x_task in task_list:
         for line in task_list:
-            file.write(str(line) + "\n")
+                        
+            status = "[X]" if task_list[idx].completed else "[-]"
+            SAVE_line = (f"{status}, {task_list[idx].title}, {str(task_list[idx].due_date)}")
+            idx += 1
+                        
+            file.write(SAVE_line + "\n")
 
         file.close()
     except IOError as e:
@@ -37,26 +47,32 @@ def SAVE_task(task_list):
 
 
 def LOAD_task_file():
+    print("\n   Module:task_file.py  Function:LOAD_task_file()")
+
     task_list = []  # create a blank list that will hold the task
+    line_counter = 0
 
     try:
         
-        stream = open('task.txt', 'rt')
+        stream = open('task.csv', 'rt')
         line = stream.readline()
         while line != '':
             line_counter += 1
-            line = stream.readline()
             task_list.append(line)
+            line = stream.readline()
+            
         
         stream.close()
-        print("Lines in file:     ", line_counter)
+        print("    Lines in file:     ", line_counter)
     except IOError as e:
         print("I/O error occurred:", strerror(e.errno))
 
     #for index, x_task in task_list:
     for D_line in task_list:
         print (D_line)
-    pass
+
+    print(type(D_line))
+
 
     return 
 

@@ -30,6 +30,8 @@ class Task:
 
 
     def __str__(self):   # Returns a well-formatted string representation of the task, e.g., "[-] Submit assignment (due 2025-03-10)", where [X] indicates a completed task.
+       # print("\n   Module:task.py  Function:_str_())")
+        
         if self.completed == True:
             RETURN_String = "[X] " + self.title + " - (due " + str(self.due_date) + ")"
         else:
@@ -40,6 +42,8 @@ class Task:
 
     def MARK_complete(self,completed):
         self.completed = completed
+
+    
         
 #
 #

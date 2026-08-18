@@ -29,7 +29,7 @@ from mypackage import task_file
 
 
 if task_file.CHECK_if_file_exist():
-    print("TASK_file Exist")
+    print("MAIN: TASK_file Exist")
     task_file.LOAD_task_file()
 else:
     print("TASK_file DOESNOT Exist")
@@ -92,7 +92,7 @@ def USR_menu():
                     break
 
                 elif  MENU_selection.upper() == "S":
-                    print("Saving task to file: task.txt ")
+                    print("Saving task to file: task.csv ")
                     print()
                     task_file.SAVE_task(task_list)
                     CONT_display_Menu = False

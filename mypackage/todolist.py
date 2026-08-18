@@ -39,6 +39,9 @@ def add_task(task_list, title, due_date=None):
    # task_list.append ("False ," + title +  "," + CONVERT_date)  # Assume that task are not complete
     task_list.append (NEW_task)
     print(task_list)
+    print(type(task_list))
+    return task_list
+    
 
 
 #   complete_task(task_list, index): 
