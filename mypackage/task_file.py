@@ -46,10 +46,10 @@ def SAVE_task(task_list):
         print("I/O error occurred: ", strerror(e.errno))
 
 
-def LOAD_task_file():
+def LOAD_task_file(task_list):
     print("\n   Module:task_file.py  Function:LOAD_task_file()")
 
-    task_list = []  # create a blank list that will hold the task
+    #task_list = []  # create a blank list that will hold the task
     line_counter = 0
 
     try:

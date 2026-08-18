@@ -34,10 +34,12 @@ def add_task(task_list, title, due_date=None):
 
 
     # Need to dd exception handling to catch parsing errors and inform the user.
-
+ 
+  
     NEW_task = Task(title, CONVERT_date) 
    # task_list.append ("False ," + title +  "," + CONVERT_date)  # Assume that task are not complete
     task_list.append (NEW_task)
+    
     print(task_list)
     print(type(task_list))
     return task_list

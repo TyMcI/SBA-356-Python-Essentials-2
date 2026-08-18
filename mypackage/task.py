@@ -33,12 +33,17 @@ class Task:
        # print("\n   Module:task.py  Function:_str_())")
         
         if self.completed == True:
-            RETURN_String = "[X] " + self.title + " - (due " + str(self.due_date) + ")"
+            status = "X"
+            RETURN_String = (f"{status}, {self.title}, ' - (due: ', {str(self.due_date)}")
         else:
-            RETURN_String = "[-] " + self.title + " - (due " + str(self.due_date) + ")"
+            status = "-"
+            RETURN_String = (f"{status}, {self.title}, ' - (due: ', {str(self.due_date)}")
        
         return str(RETURN_String)
 
+
+
+ 
 
     def MARK_complete(self,completed):
         self.completed = completed

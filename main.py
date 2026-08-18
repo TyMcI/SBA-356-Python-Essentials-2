@@ -28,9 +28,11 @@ from mypackage import task
 from mypackage import task_file
 
 
+task_list = []  # create a blank list that will hold the task
+
 if task_file.CHECK_if_file_exist():
     print("MAIN: TASK_file Exist")
-    task_file.LOAD_task_file()
+    task_file.LOAD_task_file(task_list)
 else:
     print("TASK_file DOESNOT Exist")
     task_list = []  # create a blank list that will hold the task
@@ -41,7 +43,7 @@ def USR_menu():
     CONT_display_Menu = True
     VALID_Selection = False     # Assume End_user will enter an incorrect selection
 #
-    task_list = []  # create a blank list that will hold the task
+    
 
     while CONT_display_Menu:
 
