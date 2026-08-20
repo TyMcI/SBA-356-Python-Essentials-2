@@ -23,35 +23,23 @@ import time
 
 class Task:
 
-    def __init__(self, title, due_date=None, completed=False):
-        self.title = title
+    def __init__(self, title, due_date=None, completed=False):          # this us used to crete instanced of the TASK
+        self.title = title                  # this section assign value to the attributes of the class
         self.due_date = due_date
         self.completed = completed
 
 
-    def __str__(self):   # Returns a well-formatted string representation of the task, e.g., "[-] Submit assignment (due 2025-03-10)", where [X] indicates a completed task.
-       # print("\n   Module:task.py  Function:_str_())")
-        
-        if self.completed == True:
+    def __str__(self):      # Returns a well-formatted string representation of the task, 
+    #                       # e.g., "[-] Submit assignment (due 2025-03-10)", where [X] indicates a completed task.
+       
+        if self.completed == True:       # Convert boolean completed state to eith True==> [X] or False ==> [-]
             status = "X"
-            RETURN_String = (f"{status}, {self.title}, ' - (due: ', {str(self.due_date)}")
         else:
             status = "-"
-            RETURN_String = (f"{status}, {self.title}, ' - (due: ', {str(self.due_date)}")
+
+        RETURN_String = f"[{status}], {self.title}, (due:{str(self.due_date)})"     # Display a formated string that represent the task
        
-        return str(RETURN_String)
-
-
-
- 
-
-    def MARK_complete(self,completed):
-        self.completed = completed
-
-    
-        
-#
-#
+        return RETURN_String    
 
 
 

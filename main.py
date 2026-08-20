@@ -20,7 +20,7 @@
 # #
 #
 from os import strerror
-from datetime import date
+from datetime import date, datetime
 #import task
 
 from mypackage import todolist
@@ -30,12 +30,12 @@ from mypackage import task_file
 
 task_list = []  # create a blank list that will hold the task
 
-if task_file.CHECK_if_file_exist():
-    print("MAIN: TASK_file Exist")
-    task_file.LOAD_task_file(task_list)
+
+
+if task_file.CHECK_if_file_exist():     # run module to check if ther is an existing .csv. file
+    task_list = task_file.LOAD_task_file(task_list)     #if the .csv fille exsite, load task into the task_list  list
 else:
-    print("TASK_file DOESNOT Exist")
-    task_list = []  # create a blank list that will hold the task
+    task_list = []  # if the .csv DOESNOT exist, create a blank list that will hold the list of task
 
 
 def USR_menu():
@@ -47,7 +47,7 @@ def USR_menu():
 
     while CONT_display_Menu:
 
-        print(
+        print(              # Displat text menu
         """
         +================================+
         |  Menu:
@@ -72,44 +72,53 @@ def USR_menu():
                 #
             # Run function associated with the end user's choice
             #
-                if MENU_selection.upper() == "A":
+                if MENU_selection.upper() == "A":                   # convert menu selection uppercase. If "A", give options to add_task
                     title = input("Please enter a task title: ")
-                    due_date = input("please enter due date: ")
+                    DATE_due = input("please enter due datein format [YYYY-MMM-DD]: ")
+
+                    due_date = datetime.strptime(DATE_due, "%Y-%m-%d")
+                    print(type(due_date))
+                    print("due_date: ", due_date)
 
                     todolist.add_task(task_list, title, due_date)
+#                    print("       MAIN Menu: After add task --> type(task_list): ", type(task_list)) # verify return item is a list of task
                     break   # 
 #                
-                elif MENU_selection.upper() == "C":
-                    index = int(input("Enter index of task to mark as complete: "))
+                elif MENU_selection.upper() == "C":                 # convert menu selection uppercase. If "C", give options to mark
+                                                                    # task as complete
+                    index = input("Enter index of task to mark as complete: ")
                     todolist.complete_task(task_list, index)
                     break
 #
-                elif  MENU_selection.upper() == "D":
-                    index = int(input("Enter index of task to be deleted: "))
+                elif  MENU_selection.upper() == "D":                # convert menu selection uppercase. If "C", give options to delet an 
+                                                                    # task list item
+                    index = input("Enter index of task to be deleted: ")
                     todolist.delete_task(task_list, index)
                     break   # 
 
-                elif  MENU_selection.upper() == "L":
+                elif  MENU_selection.upper() == "L":                # convert menu selection uppercase. If "L", give options to displat task_list
                     todolist.list_tasks(task_list)
                     break
 
-                elif  MENU_selection.upper() == "S":
+                elif  MENU_selection.upper() == "S":                # convert menu selection uppercase. If "L", give options to save
+                                                                    # task_list to a .csv file
                     print("Saving task to file: task.csv ")
                     print()
-                    task_file.SAVE_task(task_list)
+                    task_file.SAVE_task_list(task_list)
                     CONT_display_Menu = False
                     return False
 
-                elif  MENU_selection.upper() == "Q":
+                elif  MENU_selection.upper() == "Q":                   # Give option. to quit program
                     print("Thank you for using the Personal To-Do List Manager ")
                     print()
                     CONT_display_Menu = False
                     return False
-                else:
+                else:                                                   # if select is nat a valid one, infor end_user and give
+                                                                        # option to try again
                     print("    [", MENU_selection, "]Invalid menu selection, Enter valid option> ")
                    
             except ValueError:
-                print("    Invalid numeric selection, Enter a valid selection> ")
+                print("    Invalid selection, Enter a valid selection> ")
                         
 
 

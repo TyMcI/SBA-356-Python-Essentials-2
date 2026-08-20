@@ -27,21 +27,18 @@ from datetime import datetime
 from .task import Task
 
 def add_task(task_list, title, due_date=None):
-    print("FUNCTION: add_task -->", task_list, title, due_date)
+#    print("\nFUNCTION: add_task -->", task_list)
+#    print("    type(task_list): ", type(task_list))
 
     #CONVERT_date = datetime.strptime(due_date, "%Y-%m-%d")
     CONVERT_date = due_date
 
-
-    # Need to dd exception handling to catch parsing errors and inform the user.
- 
-  
-    NEW_task = Task(title, CONVERT_date) 
-   # task_list.append ("False ," + title +  "," + CONVERT_date)  # Assume that task are not complete
-    task_list.append (NEW_task)
+    NEW_task = Task(title, CONVERT_date, False)     # Assume that task are not complete
+    task_list.append (NEW_task)                     # append newly created task to task list   
     
-    print(task_list)
-    print(type(task_list))
+        # print("    NEW_task:", NEW_task)
+        # print("    type(NEW_task): ", type(NEW_task))         
+        # print("    type(task_list): ", type(task_list))
     return task_list
     
 
@@ -51,9 +48,14 @@ def add_task(task_list, title, due_date=None):
 #   Marks the task at the given index as completed. If the index is invalid, handle the error gracefully.
 #
 def complete_task(task_list, index):
-    print("FUNCTION: Mark complete_task --> ", index, task_list[index])
+#    print("FUNCTION: Mark complete_task --> ", index, task_list[index])
+
     task_list[index].completed = True
-    print("  After compted set: ", task_list[index])
+        #    print("    After compted set: ", task_list[index])
+        #    print("    task_list: ", task_list)
+        #    #print("    type(task_list): ", type(task_list))  
+
+    return task_list
     
 
 
@@ -63,11 +65,12 @@ def complete_task(task_list, index):
 #   Removes the task at the given index. Include error handling for invalid indices.
 #
 def  delete_task(task_list, index):
-    print("   FUNCTION: delete_task --> ", index, task_list[index])
-    del task_list[index]
-    print("   FUNCTION: After delete_task --> ", task_list)
-    list_tasks(task_list)
+#    print("   FUNCTION: delete_task --> ", index, task_list[index])
+    del task_list[index]        # use builtin del list item module to delete entry using index
 
+        #    print("   FUNCTION: After delete_task --> ", task_list)
+    
+    list_tasks(task_list)
     return task_list
 
 
@@ -77,11 +80,9 @@ def  delete_task(task_list, index):
 #       -   Indicate if a task  is overdue by comparing the due date with today’s date.
 #
 def list_tasks(task_list):
-    print("FUNCTION:list_tasks -->" , task_list)
-
-    #for index, x_task in task_list:
-    for index, x_task in enumerate(task_list):
-        print (index, x_task)
-    pass
-
-
+    # read through the task list one item at a time and 
+    # display the index, status, title, and due date
+    
+    print("\nHere is a list a listing of the task in the task list...")
+    for idx, task in enumerate(task_list):          # read task_list line by line displaying the list index number and task info
+        print ("     ", idx, " ", task)

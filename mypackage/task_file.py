@@ -6,73 +6,99 @@
 # Use try/except blocks to handle potential file I/O errors, providing user-friendly error messages.
 
 from os import strerror
+from mypackage.task import Task
+
 #from mypackage import Task
 
 
 def CHECK_if_file_exist():
-    print("\nModule:task_file.py  Function:CHECK_if_file_exist()")
+#    print("\nModule:task_file.py  Function:CHECK_if_file_exist()")
 
     try:
-        TASK_file = open('task.csv', "rt") # open file
-        char = TASK_file.read(1)
-        if char != '':          # check if file is NOT empty
+        TASK_file = open('task.csv', "rt") # open file for read 
+
+        char = TASK_file.read(1)        # read the first char from the first line of file to verify it is not an empty file
+        if char != '':                  # check if file is NOT empty
             return True
-        TASK_file.close()
+        TASK_file.close()               # close form after 
         print("\n\nFile exist: ", TASK_file)
-    except IOError as e:
+
+    except IOError as e:                    # trap and report IO error messages when reading the file
         print("\n    CHECK FILE: I/O error occurred: ", strerror(e.errno))
         return False
 
 
-def SAVE_task(task_list):
-    print("\nModule:task_file.py  Function:SAVE_task()")
+def SAVE_task_list(task_list):
+#    print("\nModule:task_file.py  Function:SAVE_task()")
+#    print("       type(task_list): ", type(task_list))      ## Verify that a list of TASK was passed to the procedure
 
-    idx = 0
+    try:                                # trap any error on file open
+        file = open('task.csv', 'w')    #  Open file in write mode
 
-    try:
-        file = open('task.csv', 'wt')  # Open file in write mode
-
-            #for index, x_task in task_list:
-        for line in task_list:
-                        
-            status = "[X]" if task_list[idx].completed else "[-]"
-            SAVE_line = (f"{status}, {task_list[idx].title}, {str(task_list[idx].due_date)}")
-            idx += 1
-                        
-            file.write(SAVE_line + "\n")
-
-        file.close()
-    except IOError as e:
+    except IOError as e:                # trap for IO errors and display error message
         print("I/O error occurred: ", strerror(e.errno))
+        return
+
+  
+    try:
+    #    print("       \nModule:task_file.py  Function:SAVE_task() - process file line by line")
+
+        for task in task_list:          # read through task_list line by line
+
+            SAVE_task = (f"{task.completed}, {task.title}, {task.due_date}\n")  # Create a string with title, due date & completed
+    #                                                                           # status that will be saved to the .csv file
+#           print("     SAVE_task: ", repr(SAVE_task)) 
+            
+            file.write(SAVE_task)       # Write title, due date & completed state to .cvs as a comm delimite data
+
+    except IOError as e:                # trap and report error messages
+        print("I/O error occurred: ", strerror(e.errno))
+    finally:
+        file.close()                    # Close the open file regadless of if error oe success
+
+
 
 
 def LOAD_task_file(task_list):
-    print("\n   Module:task_file.py  Function:LOAD_task_file()")
+#    print("\nMODULE:task_file.py  Function:LOAD_task_file()")
+#    print("       type(task_list): ", type(task_list))         # Verify that a list of TASK was passed to the procedure
 
-    #task_list = []  # create a blank list that will hold the task
-    line_counter = 0
+    line_counter = 0    # counter to count the number of line in the .csv 
 
     try:
-        
-        stream = open('task.csv', 'rt')
-        line = stream.readline()
-        while line != '':
-            line_counter += 1
-            task_list.append(line)
-            line = stream.readline()
-            
-        
-        stream.close()
-        print("    Lines in file:     ", line_counter)
-    except IOError as e:
+#        print("     LOAD_task_file(): open task.csv")
+        stream = open('task.csv', 'rt')         # open task list saved file
+        line = stream.readline()                # read first line in the file
+
+        while line.strip != '':
+            if line == "\n" or line == '':   # Is the line contain only a new-line char. (\n) or it a blank line exit load process
+                break
+
+            line_counter += 1 
+            line = line.rstrip("\n")        # remove unwanted "\n" from input stream
+            TASK_line = line.split(",")     # Since the save file is a comma delimited file use the .split method to create a string 
+        #                                   # that contains 3 item in the line delimited by the commas
+    
+#            print("     TASK_line:", repr(TASK_line))
+
+            if TASK_line[0] == "True":      # Convert the completed value form the file to be boolean
+                TASK_line[0] = True
+            else:
+                TASK_line[0] = False
+
+            t = Task(TASK_line[1],TASK_line[2], TASK_line[0])       # create a new task instance from data that was read in
+
+#            # print("       type(t):", type(t))
+#            # print("       t.title: ", t.title)
+
+            task_list.append(t)     # Append that newly create task to task_list that is in memeory
+
+            line = stream.readline()    # Read the next line in the stream
+
+        stream.close()      # Close .csv file one it is not needed
+#        print("       Lines in file:     ", line_counter)
+
+    except IOError as e:            # trap for IO errors and display error message
         print("I/O error occurred:", strerror(e.errno))
 
-    #for index, x_task in task_list:
-    for D_line in task_list:
-        print (D_line)
-
-    print(type(D_line))
-
-
-    return 
-
+    return task_list
