@@ -74,25 +74,28 @@ def USR_menu():
             #
                 if MENU_selection.upper() == "A":                   # convert menu selection uppercase. If "A", give options to add_task
                     title = input("Please enter a task title: ")
-                    DATE_due = input("please enter due datein format [YYYY-MMM-DD]: ")
+                    DATE_due = input("please enter due date in format [YYYY-MMM-DD]: ")
 
-                    due_date = datetime.strptime(DATE_due, "%Y-%m-%d")
-                    print(type(due_date))
-                    print("due_date: ", due_date)
+                    try:
+                        due_date = datetime.strptime(DATE_due, "%Y-%m-%d")  # convert due Date string to date
+                        # print(type(due_date)) 
+                        # print("due_date: ", due_date)
+                    except Exception as exc:
+                            print("      Unexpected error:", exc)
+                            continue
 
                     todolist.add_task(task_list, title, due_date)
-#                    print("       MAIN Menu: After add task --> type(task_list): ", type(task_list)) # verify return item is a list of task
                     break   # 
 #                
                 elif MENU_selection.upper() == "C":                 # convert menu selection uppercase. If "C", give options to mark
                                                                     # task as complete
-                    index = input("Enter index of task to mark as complete: ")
+                    index = int(input("Enter index of task to mark as complete: "))
                     todolist.complete_task(task_list, index)
                     break
 #
                 elif  MENU_selection.upper() == "D":                # convert menu selection uppercase. If "C", give options to delet an 
                                                                     # task list item
-                    index = input("Enter index of task to be deleted: ")
+                    index = int(input("Enter index of task to be deleted: "))
                     todolist.delete_task(task_list, index)
                     break   # 
 
@@ -119,6 +122,14 @@ def USR_menu():
                    
             except ValueError:
                 print("    Invalid selection, Enter a valid selection> ")
+
+            except IndexError:
+                print("    Invalid Index value, Enter a valid index> ")
+
+            except Exception as exc:
+                print("    unknow error occured, Please review ", s)
+
+
                         
 
 

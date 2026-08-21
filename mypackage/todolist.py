@@ -37,8 +37,9 @@ def add_task(task_list, title, due_date=None):
     task_list.append (NEW_task)                     # append newly created task to task list   
     
         # print("    NEW_task:", NEW_task)
-        # print("    type(NEW_task): ", type(NEW_task))         
-        # print("    type(task_list): ", type(task_list))
+    print("\n    A new task has been successfully added: ", NEW_task, "]") 
+       
+        
     return task_list
     
 
@@ -55,6 +56,7 @@ def complete_task(task_list, index):
         #    print("    task_list: ", task_list)
         #    #print("    type(task_list): ", type(task_list))  
 
+    print("\n    the task at index [", index ,"] has marked as completed: [", task_list[index], "]") 
     return task_list
     
 
@@ -71,6 +73,7 @@ def  delete_task(task_list, index):
         #    print("   FUNCTION: After delete_task --> ", task_list)
     
     list_tasks(task_list)
+    print("\n    the task at index [", index ,"]has been successfully deleted.") 
     return task_list
 
 
@@ -83,6 +86,6 @@ def list_tasks(task_list):
     # read through the task list one item at a time and 
     # display the index, status, title, and due date
     
-    print("\nHere is a list a listing of the task in the task list...")
+    print("\n    Here is a list a listing of the task in the task list...")
     for idx, task in enumerate(task_list):          # read task_list line by line displaying the list index number and task info
         print ("     ", idx, " ", task)

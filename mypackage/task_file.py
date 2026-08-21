@@ -7,6 +7,7 @@
 
 from os import strerror
 from mypackage.task import Task
+from datetime import datetime
 
 #from mypackage import Task
 
@@ -18,6 +19,7 @@ def CHECK_if_file_exist():
         TASK_file = open('task.csv', "rt") # open file for read 
 
         char = TASK_file.read(1)        # read the first char from the first line of file to verify it is not an empty file
+
         if char != '':                  # check if file is NOT empty
             return True
         TASK_file.close()               # close form after 
@@ -79,14 +81,14 @@ def LOAD_task_file(task_list):
             TASK_line = line.split(",")     # Since the save file is a comma delimited file use the .split method to create a string 
         #                                   # that contains 3 item in the line delimited by the commas
     
-#            print("     TASK_line:", repr(TASK_line))
+            date_value = datetime.strptime(TASK_line[2], " %Y-%m-%d %H:%M:%S") # conver date string to date
 
             if TASK_line[0] == "True":      # Convert the completed value form the file to be boolean
                 TASK_line[0] = True
             else:
                 TASK_line[0] = False
 
-            t = Task(TASK_line[1],TASK_line[2], TASK_line[0])       # create a new task instance from data that was read in
+            t = Task(TASK_line[1],date_value, TASK_line[0])       # create a new task instance from data that was read in
 
 #            # print("       type(t):", type(t))
 #            # print("       t.title: ", t.title)
@@ -100,5 +102,8 @@ def LOAD_task_file(task_list):
 
     except IOError as e:            # trap for IO errors and display error message
         print("I/O error occurred:", strerror(e.errno))
+    except Exception as exc:
+        print("      Unexpected error:", exc)
+       
 
     return task_list
